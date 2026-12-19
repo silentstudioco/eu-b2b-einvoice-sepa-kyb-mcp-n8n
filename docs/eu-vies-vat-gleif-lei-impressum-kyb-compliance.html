@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EU VIES VAT, Global GLEIF LEI &amp; DACH Impressum Counterparty KYB Audit API | SilentStudioCo</title>
+  <meta name="description" content="Technical reference for bulk B2B supplier KYB onboarding: polite robots.txt-compliant DACH/EU Impressum legal entity extraction, official EU Commission VIES VAT API checks, Global GLEIF LEI ISO 17442 verification, and A4 PDF audit certificates.">
+  <link rel="canonical" href="https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/docs/eu-vies-vat-gleif-lei-impressum-kyb-compliance.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "EU VIES VAT, Global GLEIF LEI & DACH Impressum Counterparty KYB Verification",
+    "description": "Two-stage European B2B supplier KYB verification combining Impressum statutory disclosure extraction with live EU Commission VIES VAT and Global GLEIF LEI registry checks.",
+    "url": "https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/docs/eu-vies-vat-gleif-lei-impressum-kyb-compliance.html",
+    "author": { "@type": "Organization", "name": "Silent Software B2B (SilentStudioCo)", "email": "silentstudiopress@gmail.com" }
+  }
+  </script>
+  <style>
+    :root { --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --accent: #0369a1; --accent-hover: #075985; --code-bg: #0f172a; --code-fg: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    header.site-nav { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .nav-inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 4px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); background: #e0f2fe; font-weight: 600; }
+    .container { max-width: 960px; margin: 0 auto; padding: 26px 20px 64px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 12px 0 12px; }
+    h2 { font-size: 1.35rem; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .lead { font-size: 1.05rem; color: var(--muted); margin-bottom: 20px; }
+    .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 22px 0; }
+    .cta-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px; padding: 18px 20px; }
+    .badge { display: inline-block; background: #e0f2fe; color: var(--accent); font-weight: 600; font-size: 0.82rem; padding: 3px 8px; border-radius: 4px; margin: 6px 6px 8px 0; }
+    .btn { display: inline-block; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 10px 16px; border-radius: 6px; margin-top: 6px; }
+    .btn:hover { background: var(--accent-hover); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); font-weight: 600; }
+    code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.88em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    pre { background: var(--code-bg); color: var(--code-fg); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; margin: 12px 0 22px; }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">SilentStudioCo EU B2B Docs</a>
+    <nav class="nav-links" aria-label="Documentation Navigation">
+      <a href="../index.html">Overview</a>
+      <a href="eu-einvoice-peppol-xrechnung-ksef-fatturapa-datev.html">E-Invoice &amp; DATEV</a>
+      <a href="sepa-iso20022-pain001-pain008-camt053-mt940-reconciliation.html">SEPA &amp; CAMT.053/MT940</a>
+      <a class="active" href="eu-vies-vat-gleif-lei-impressum-kyb-compliance.html">VIES, GLEIF &amp; KYB</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <h1>EU VIES VAT, Global GLEIF LEI &amp; DACH Impressum Counterparty KYB Guide</h1>
+  <p class="lead">Streamline European B2B supplier onboarding and intra-Community zero-VAT tax audit evidence by pairing statutory Impressum disclosure discovery with official EU VIES and Global GLEIF LEI verification.</p>
+
+  <div class="cta-grid">
+    <div class="cta-box">
+      <strong>EU VIES VAT &amp; GLEIF LEI Verifier</strong><br>
+      <span>Bulk-verify EU VAT IDs (27 MS + XI) and 20-character LEIs with official Consultation IDs, SHA-256 hashes, XLSX registers, and A4 PDF certificates.</span><br>
+      <span class="badge">start: $0.001</span>
+      <span class="badge">entity: $0.008</span>
+      <span class="badge">pdf: $0.004</span><br>
+      <a class="btn" href="https://apify.com/demonstrable_jingle/eu-vies-gleif-kyb-verifier">Open VIES &amp; GLEIF Verifier -&gt;</a>
+    </div>
+    <div class="cta-box">
+      <strong>DACH &amp; EU Impressum Extractor</strong><br>
+      <span>Polite robots.txt-compliant extraction of legal entity name, USt-IdNr / EU VAT checksum, HRB/HRA/FN/CHE/KRS register IDs, and directors.</span><br>
+      <span class="badge">start: $0.001</span>
+      <span class="badge">domain: $0.006</span><br>
+      <a class="btn" href="https://apify.com/demonstrable_jingle/eu-impressum-legal-extractor">Open Impressum Extractor -&gt;</a>
+    </div>
+  </div>
+
+  <h2>1. Two-Stage B2B Counterparty KYB Architecture</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Source &amp; Standard</th>
+          <th>Deterministic Checks Performed</th>
+          <th>Audit Artifacts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Stage 1: Domain Disclosure</strong></td><td>Statutory <code>/impressum</code>, <code>/legal</code>, <code>schema.org/Organization</code> (Section 5 DDG / ECG)</td><td><code>robots.txt</code> compliance, SSRF private-IP block, German <code>USt-IdNr</code> ISO 7064 check digit, <code>HRB</code>/<code>HRA</code>/<code>FN</code>/<code>CHE</code>/<code>KRS</code> parsing</td><td>Structured JSON, <code>IMPRESSUM_LEADS.xlsx</code>, <code>IMPRESSUM_LEADS.csv</code></td></tr>
+        <tr><td><strong>Stage 2A: EU VAT Status</strong></td><td>Official EU Commission VIES REST API (27 EU Member States + <code>XI</code>)</td><td>VAT prefix + syntax normalization, live active status, registered trader name &amp; address, official consultation reference</td><td>Timestamped VIES response + SHA-256 verification digest</td></tr>
+        <tr><td><strong>Stage 2B: Global LEI Status</strong></td><td>Official Global GLEIF LEI API v1 (ISO 17442)</td><td>20-char alphanumeric <code>MOD 97-10</code> check digit, <code>ISSUED</code> vs <code>LAPSED</code> registration status, legal jurisdiction &amp; headquarters</td><td><code>KYB_REGISTER.xlsx</code> + archived A4 PDF KYB compliance certificate</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Synchronous REST API Examples (cURL)</h2>
+  <pre><code># Step 1: Extract statutory Impressum legal entity &amp; VAT ID from vendor domain
+curl -X POST "https://api.apify.com/v2/acts/demonstrable_jingle~eu-impressum-legal-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domains": ["https://apify.com"],
+    "respectRobotsTxt": true,
+    "generateXlsx": true,
+    "maxChargeUsd": 0.15
+  }'
+
+# Step 2: Verify EU VIES VAT &amp; Global GLEIF LEI and render an A4 PDF audit certificate
+curl -X POST "https://api.apify.com/v2/acts/demonstrable_jingle~eu-vies-gleif-kyb-verifier/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "entities": [
+      {
+        "referenceId": "vendor-kyb-01",
+        "companyName": "Ubisecure Oy",
+        "lei": "529900T8BM49AURSDO55",
+        "countryCode": "FI"
+      }
+    ],
+    "renderPdf": true,
+    "maxChargeUsd": 0.25
+  }'</code></pre>
+
+  <footer>
+    <p><a href="../index.html">&lt;- Back to Documentation Overview</a> | <a href="https://apify.com/demonstrable_jingle/eu-vies-gleif-kyb-verifier">VIES &amp; GLEIF Verifier</a> | <a href="https://apify.com/demonstrable_jingle/eu-impressum-legal-extractor">Impressum Extractor</a> | Contact: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
