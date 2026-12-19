@@ -1,0 +1,32 @@
+# Silent Software B2B - EU E-Invoicing, SEPA ISO 20022 & Counterparty KYB API / MCP Suite
+
+> Deterministic, stateless European B2B financial validation, accounting export (DATEV EXTF SKR03/SKR04, XLSX, CSV, A4 PDF), SEPA treasury XML generation, and official VIES/GLEIF counterparty KYB verification tools hosted on Apify Store (`PAY_PER_EVENT`, exact `BigInt` monetary arithmetic, XXE-hardened XML parsing, strict `maxChargeUsd` spending guard).
+
+- Studio: Silent Software B2B (`SilentStudioCo`)
+- Contact: silentstudiopress@gmail.com
+- Apify Store Publisher: https://apify.com/demonstrable_jingle
+- Documentation Hub: https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/
+- Blueprints Repository: https://github.com/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n
+
+## Live Apify Store Tools (`PAY_PER_EVENT`)
+
+- [EU E-Invoice, Peppol, XRechnung, KSeF & DATEV Converter](https://apify.com/demonstrable_jingle/eu-einvoice-peppol-validator): Validates Peppol BIS Billing 3.0, German XRechnung (UBL 2.1 / UN/CEFACT CII), ZUGFeRD / Factur-X PDF/A-3, Polish KSeF FA(2)/FA(3), and Italian FatturaPA XML with exact BigInt EN 16931 math checks; exports DATEV Buchungsstapel EXTF CSV (`SKR03`/`SKR04`), XLSX, CSV, and A4 PDF (`actor-start` `$0.001`, `invoice-processed` `$0.008`, `pdf-rendered` `$0.004`).
+- [ISO 20022 CAMT.053 & MT940 Bank Statement to XLSX & DATEV](https://apify.com/demonstrable_jingle/iso20022-camt053-mt940-parser): Parses SEPA ISO 20022 CAMT.053 (`001.02`/`001.08`/`001.10`) and SWIFT MT940 statements with exact BigInt opening/closing balance reconciliation; exports DATEV Bank Buchungsstapel CSV, formula-safe CSV, and multi-sheet XLSX (`actor-start` `$0.001`, `statement-reconciled` `$0.010`, `xlsx-generated` `$0.005`).
+- [SEPA ISO 20022 pain.001 & pain.008 XML Validator & Builder](https://apify.com/demonstrable_jingle/sepa-pain001-pain008-validator-builder): Validates or generates SEPA Credit Transfer (`pain.001.001.03/09`) and Direct Debit (`pain.008.001.02/08`, `CORE`/`B2B`) XML batches from JSON with BigInt `CtrlSum`, `IBAN MOD-97`, BIC validation, and XLSX batch registers (`actor-start` `$0.001`, `payment-batch-processed` `$0.010`, `xlsx-generated` `$0.005`).
+- [EU VIES VAT & GLEIF LEI Bulk KYB Compliance Verifier](https://apify.com/demonstrable_jingle/eu-vies-gleif-kyb-verifier): Verifies B2B counterparties against the official EU Commission VIES VAT API (27 EU Member States + `XI`) and Global GLEIF LEI Index (ISO 17442 `MOD 97-10`) with Consultation IDs, SHA-256 audit trails, XLSX registers, and A4 PDF compliance certificates (`actor-start` `$0.001`, `entity-verified` `$0.008`, `pdf-rendered` `$0.004`).
+- [DACH & EU Website Impressum & Legal Entity Extractor](https://apify.com/demonstrable_jingle/eu-impressum-legal-extractor): Polite `robots.txt`-compliant extractor of statutory corporate disclosures (company name, EU VAT / `USt-IdNr` checksum, `HRB`/`HRA`/`FN`/`CHE`/`KRS` commercial register IDs, managing directors, address) from `/impressum` and `/legal` pages (`actor-start` `$0.001`, `domain-extracted` `$0.006`).
+
+## Technical Standards Reference Guides
+
+- [Peppol BIS 3.0, XRechnung, ZUGFeRD, KSeF & FatturaPA to DATEV EXTF Guide](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/docs/eu-einvoice-peppol-xrechnung-ksef-fatturapa-datev.html)
+- [SEPA ISO 20022 pain.001, pain.008, CAMT.053 & SWIFT MT940 BigInt Reconciliation Guide](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/docs/sepa-iso20022-pain001-pain008-camt053-mt940-reconciliation.html)
+- [EU VIES VAT, Global GLEIF LEI & DACH Impressum Counterparty KYB Audit Guide](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/docs/eu-vies-vat-gleif-lei-impressum-kyb-compliance.html)
+
+## MCP & Workflow Integrations
+
+- [Claude Desktop MCP Config](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/mcp/claude_desktop_config.json)
+- [Cursor & Windsurf MCP Config](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/mcp/cursor_windsurf_mcp.json)
+- [MCP Registry Server Manifest](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/mcp/server.json)
+- [n8n Workflow: E-Invoice to SEPA pain.001 & DATEV](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/n8n/einvoice-to-sepa-pain001-and-datev.workflow.json)
+- [n8n Workflow: Vendor Impressum to VIES & GLEIF KYB](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/n8n/vendor-impressum-to-vies-gleif-kyb.workflow.json)
+- [n8n Workflow: CAMT.053 & MT940 to DATEV Bank Reconciliation](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/n8n/camt053-mt940-to-datev-reconciliation.workflow.json)
