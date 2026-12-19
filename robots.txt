@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/sitemap.xml
