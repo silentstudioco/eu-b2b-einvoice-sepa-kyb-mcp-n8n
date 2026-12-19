@@ -6,8 +6,15 @@ All five Actors run in isolated, stateless Node.js containers using **exact `Big
 
 - **Apify Store Profile:** [https://apify.com/demonstrable_jingle](https://apify.com/demonstrable_jingle)
 - **Integration Blueprints Repository:** [https://github.com/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n](https://github.com/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n)
-- **Technical Standards & API Docs:** [https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n)
+- **Technical Standards & API Docs:** [https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/)
+- **AI Agent Discovery Index (`llms.txt`):** [https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/llms.txt](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/llms.txt)
 - **Studio Support Contact:** `silentstudiopress@gmail.com` (`Silent Software B2B`)
+
+## Technical Standards Reference Guides (GitHub Pages)
+
+- [EN 16931 E-Invoice Validation: Peppol BIS 3.0, XRechnung, ZUGFeRD, KSeF, FatturaPA & DATEV EXTF](./docs/eu-einvoice-peppol-xrechnung-ksef-fatturapa-datev.html)
+- [SEPA ISO 20022 (pain.001, pain.008, CAMT.053) & SWIFT MT940 BigInt Reconciliation](./docs/sepa-iso20022-pain001-pain008-camt053-mt940-reconciliation.html)
+- [EU VIES VAT, Global GLEIF LEI & DACH Impressum Counterparty KYB Compliance](./docs/eu-vies-vat-gleif-lei-impressum-kyb-compliance.html)
 
 ## Live Apify Store Actors (`PAY_PER_EVENT`)
 
@@ -32,7 +39,7 @@ All five Actors run in isolated, stateless Node.js containers using **exact `Big
 
 ## 1. AI Agent / MCP Setup (Claude Desktop, Cursor, Windsurf)
 
-Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into your MCP client configuration to expose all 5 B2B tools to your AI assistant:
+Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) (Claude Desktop) or [`mcp/cursor_windsurf_mcp.json`](./mcp/cursor_windsurf_mcp.json) (Cursor / Windsurf) into your MCP client configuration, or reference [`mcp/server.json`](./mcp/server.json) for Open MCP Registry tooling:
 
 ```json
 {
