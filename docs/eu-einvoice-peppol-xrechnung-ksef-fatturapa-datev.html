@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EU E-Invoice Validation API: Peppol BIS 3.0, XRechnung, ZUGFeRD, KSeF, FatturaPA &amp; DATEV EXTF | SilentStudioCo</title>
+  <meta name="description" content="Technical reference for deterministic EN 16931 BigInt monetary validation, Peppol BIS 3.0, German XRechnung 3.0.2, ZUGFeRD 2.2 PDF/A-3, Polish KSeF FA(2)/FA(3), Italian FatturaPA, and DATEV Buchungsstapel SKR03/SKR04 export.">
+  <link rel="canonical" href="https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/docs/eu-einvoice-peppol-xrechnung-ksef-fatturapa-datev.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "EU E-Invoice Validation: Peppol BIS 3.0, XRechnung, ZUGFeRD, KSeF, FatturaPA & DATEV EXTF",
+    "description": "Deterministic EN 16931 BigInt monetary validation, European e-invoicing syntax reference, and DATEV EXTF Buchungsstapel SKR03/SKR04 mapping via REST API and MCP.",
+    "url": "https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/docs/eu-einvoice-peppol-xrechnung-ksef-fatturapa-datev.html",
+    "author": { "@type": "Organization", "name": "Silent Software B2B (SilentStudioCo)", "email": "silentstudiopress@gmail.com" }
+  }
+  </script>
+  <style>
+    :root { --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --accent: #0369a1; --accent-hover: #075985; --code-bg: #0f172a; --code-fg: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    header.site-nav { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .nav-inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 4px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); background: #e0f2fe; font-weight: 600; }
+    .container { max-width: 960px; margin: 0 auto; padding: 26px 20px 64px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 12px 0 12px; }
+    h2 { font-size: 1.35rem; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .lead { font-size: 1.05rem; color: var(--muted); margin-bottom: 20px; }
+    .cta-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px; padding: 18px 20px; margin: 22px 0; }
+    .badge { display: inline-block; background: #e0f2fe; color: var(--accent); font-weight: 600; font-size: 0.82rem; padding: 3px 8px; border-radius: 4px; margin: 6px 6px 8px 0; }
+    .btn { display: inline-block; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 10px 16px; border-radius: 6px; margin-top: 6px; }
+    .btn:hover { background: var(--accent-hover); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); font-weight: 600; }
+    code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.88em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    pre { background: var(--code-bg); color: var(--code-fg); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; margin: 12px 0 22px; }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">SilentStudioCo EU B2B Docs</a>
+    <nav class="nav-links" aria-label="Documentation Navigation">
+      <a href="../index.html">Overview</a>
+      <a class="active" href="eu-einvoice-peppol-xrechnung-ksef-fatturapa-datev.html">E-Invoice &amp; DATEV</a>
+      <a href="sepa-iso20022-pain001-pain008-camt053-mt940-reconciliation.html">SEPA &amp; CAMT.053/MT940</a>
+      <a href="eu-vies-vat-gleif-lei-impressum-kyb-compliance.html">VIES, GLEIF &amp; KYB</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <h1>EU E-Invoice Validation: Peppol BIS 3.0, XRechnung, ZUGFeRD, KSeF, FatturaPA &amp; DATEV EXTF</h1>
+  <p class="lead">Deterministic EN 16931 <code>BigInt</code> monetary verification, multi-standard European XML and PDF/A-3 extraction, and German DATEV EXTF <code>Buchungsstapel</code> export for ERP, n8n, and MCP accounting workflows.</p>
+
+  <div class="cta-box">
+    <strong>Production Actor: EU E-Invoice, Peppol, XRechnung, KSeF &amp; DATEV Converter</strong><br>
+    <span>Validate structured European e-invoices in one click or synchronous REST call, verify EN 16931 equations without IEEE-754 rounding drift, and export DATEV EXTF CSV + XLSX + A4 PDF.</span><br>
+    <span class="badge">actor-start: $0.001</span>
+    <span class="badge">invoice-processed: $0.008</span>
+    <span class="badge">pdf-rendered: $0.004</span><br>
+    <a class="btn" href="https://apify.com/demonstrable_jingle/eu-einvoice-peppol-validator">Open on Apify Store -&gt;</a>
+  </div>
+
+  <h2>1. EN 16931 Exact BigInt Monetary Equations</h2>
+  <p>IEEE-754 floating-point parsing introduces <code>0.01 EUR</code> rounding discrepancies on multi-rate VAT breakdowns. Every currency value is scaled to exact signed <code>BigInt</code> minor units before validating EN 16931 Business Terms:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Business Term</th>
+          <th>EN 16931 Semantic Field</th>
+          <th>Deterministic BigInt Invariant</th>
+          <th>Rule Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>BT-106</code></td><td>Sum of Invoice line net amount</td><td><code>Sum(BG-25.BT-131) === BT-106</code></td><td><code>BR-CO-10</code></td></tr>
+        <tr><td><code>BT-109</code></td><td>Invoice total amount without VAT</td><td><code>BT-109 === BT-106 - BT-107 + BT-108</code></td><td><code>BR-CO-13</code></td></tr>
+        <tr><td><code>BT-110</code></td><td>Invoice total VAT amount</td><td><code>BT-110 === Sum(BG-23.BT-117)</code></td><td><code>BR-CO-14</code></td></tr>
+        <tr><td><code>BT-112</code></td><td>Invoice total amount with VAT</td><td><code>BT-112 === BT-109 + BT-110</code></td><td><code>BR-CO-15</code></td></tr>
+        <tr><td><code>BT-115</code></td><td>Amount due for payment</td><td><code>BT-115 === BT-112 - BT-113 + BT-114</code></td><td><code>BR-CO-16</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Supported European E-Invoice Profiles</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Profile / Mandate</th>
+          <th>Syntax &amp; Container</th>
+          <th>Jurisdiction</th>
+          <th>Key Identifiers Extracted</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Peppol BIS Billing 3.0</strong></td><td>OASIS UBL 2.1 Invoice / CreditNote XML</td><td>Pan-EU &amp; EEA</td><td><code>CustomizationID</code>, <code>ProfileID</code>, EAS <code>EndpointID</code>, <code>BuyerReference</code></td></tr>
+        <tr><td><strong>German XRechnung 3.0.2</strong></td><td>UBL 2.1 &amp; UN/CEFACT CII (D16B) XML</td><td>Germany B2G &amp; B2B</td><td><code>BT-10 Leitweg-ID</code>, <code>USt-IdNr</code> checksum, SEPA <code>PayeeFinancialAccount</code></td></tr>
+        <tr><td><strong>ZUGFeRD 2.2 / Factur-X</strong></td><td>PDF/A-3 with embedded CII XML stream</td><td>Germany &amp; France</td><td>Embedded <code>factur-x.xml</code> / <code>zugferd-invoice.xml</code> / <code>xrechnung.xml</code></td></tr>
+        <tr><td><strong>Polish KSeF FA(2) / FA(3)</strong></td><td><code>Faktura</code> XML schema</td><td>Poland B2B</td><td><code>KodFormularza</code>, seller/buyer <code>NIP</code>, <code>P_13_*</code> / <code>P_14_*</code> / <code>P_15</code> totals</td></tr>
+        <tr><td><strong>Italian FatturaPA 1.2.2</strong></td><td><code>FatturaElettronica</code> SDI XML</td><td>Italy SDI B2B/B2G</td><td><code>CodiceDestinatario</code>, <code>IdFiscaleIVA</code>, <code>DatiRiepilogo</code> VAT breakdown</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. DATEV EXTF v700 Buchungsstapel Mapping (SKR03 &amp; SKR04)</h2>
+  <p>Setting <code>exportDatev: true</code> generates <code>DATEV_BUCHUNGSSTAPEL.csv</code> in Key-Value Store (EXTF v700 Category 21) with automatic ledger account and EU reverse-charge tax key assignment:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tax &amp; Ledger Scenario</th>
+          <th>Direction</th>
+          <th>SKR03 Account</th>
+          <th>SKR04 Account</th>
+          <th>BU-Schluessel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Standard Domestic Payable (19% VAT)</td><td><code>AP</code></td><td><code>3400</code></td><td><code>5400</code></td><td><code>9</code></td></tr>
+        <tr><td>Reduced Domestic Payable (7% VAT)</td><td><code>AP</code></td><td><code>3300</code></td><td><code>5300</code></td><td><code>8</code></td></tr>
+        <tr><td>EU Reverse-Charge / Intra-EU Payable</td><td><code>AP</code></td><td><code>3425</code></td><td><code>5425</code></td><td><code>94</code></td></tr>
+        <tr><td>Standard Domestic Receivable (19% VAT)</td><td><code>AR</code></td><td><code>8400</code></td><td><code>4400</code></td><td><code>3</code></td></tr>
+        <tr><td>Reduced Domestic Receivable (7% VAT)</td><td><code>AR</code></td><td><code>8300</code></td><td><code>4300</code></td><td><code>2</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Synchronous REST API (cURL) &amp; MCP Usage</h2>
+  <pre><code>curl -X POST "https://api.apify.com/v2/acts/demonstrable_jingle~eu-einvoice-peppol-validator/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "documents": [
+      {
+        "id": "inv-2026-001",
+        "fileName": "xrechnung-invoice.xml",
+        "content": "&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;&lt;Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\"&gt;...&lt;/Invoice&gt;"
+      }
+    ],
+    "exportDatev": true,
+    "datevChartOfAccounts": "SKR03",
+    "datevLedgerDirection": "AP",
+    "generateXlsx": true,
+    "renderPdf": true,
+    "maxChargeUsd": 0.25
+  }'</code></pre>
+
+  <footer>
+    <p><a href="../index.html">&lt;- Back to Documentation Overview</a> | <a href="https://apify.com/demonstrable_jingle/eu-einvoice-peppol-validator">EU E-Invoice Validator on Apify Store</a> | Contact: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
