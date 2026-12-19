@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EU E-Invoicing (Peppol, XRechnung, KSeF, FatturaPA, DATEV), SEPA ISO 20022 &amp; KYB API / MCP Suite | SilentStudioCo</title>
+  <meta name="description" content="Deterministic European B2B e-invoice validation (EN 16931, Peppol BIS 3.0, XRechnung, ZUGFeRD, KSeF, FatturaPA, DATEV EXTF), SEPA ISO 20022 (CAMT.053, MT940, pain.001, pain.008), and VIES/GLEIF KYB APIs, MCP tools, and n8n workflows.">
+  <link rel="canonical" href="https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Silent Software B2B - EU E-Invoicing, SEPA ISO 20022 &amp; Counterparty KYB Suite">
+  <meta property="og:description" content="Exact BigInt monetary validation, DATEV SKR03/SKR04 accounting exports, SEPA XML batch builders, and official EU VIES + GLEIF LEI KYB verification via REST API, MCP, and n8n.">
+  <meta property="og:url" content="https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Silent Software B2B European Finance & KYB API Suite",
+    "url": "https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/",
+    "itemListElement": [
+      {
+        "@type": "SoftwareApplication",
+        "position": 1,
+        "name": "EU E-Invoice, Peppol, XRechnung, KSeF & DATEV Converter",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Cloud / REST API / MCP",
+        "url": "https://apify.com/demonstrable_jingle/eu-einvoice-peppol-validator",
+        "offers": { "@type": "Offer", "price": "0.008", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 2,
+        "name": "ISO 20022 CAMT.053 & MT940 Bank Statement to XLSX & DATEV",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Cloud / REST API / MCP",
+        "url": "https://apify.com/demonstrable_jingle/iso20022-camt053-mt940-parser",
+        "offers": { "@type": "Offer", "price": "0.010", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 3,
+        "name": "SEPA ISO 20022 pain.001 & pain.008 XML Validator & Builder",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Cloud / REST API / MCP",
+        "url": "https://apify.com/demonstrable_jingle/sepa-pain001-pain008-validator-builder",
+        "offers": { "@type": "Offer", "price": "0.010", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 4,
+        "name": "EU VIES VAT & GLEIF LEI Bulk KYB Compliance Verifier",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cloud / REST API / MCP",
+        "url": "https://apify.com/demonstrable_jingle/eu-vies-gleif-kyb-verifier",
+        "offers": { "@type": "Offer", "price": "0.008", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 5,
+        "name": "DACH & EU Website Impressum & Legal Entity Extractor",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cloud / REST API / MCP",
+        "url": "https://apify.com/demonstrable_jingle/eu-impressum-legal-extractor",
+        "offers": { "@type": "Offer", "price": "0.006", "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --accent: #0369a1; --accent-hover: #075985; --code-bg: #0f172a; --code-fg: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    header.site-nav { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .nav-inner { max-width: 1000px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 4px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); background: #e0f2fe; font-weight: 600; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 12px; }
+    h2 { font-size: 1.4rem; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.1rem; margin: 0 0 8px; }
+    .lead { font-size: 1.06rem; color: var(--muted); max-width: 840px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn { display: inline-block; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 10px 16px; border-radius: 6px; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline { background: #ffffff; color: var(--accent); border: 1px solid var(--accent); }
+    .btn-outline:hover { background: #f0f9ff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 18px 0 28px; }
+    .card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin: 0 0 12px; }
+    .badge { display: inline-block; background: #e0f2fe; color: var(--accent); font-weight: 600; font-size: 0.8rem; padding: 2px 8px; border-radius: 4px; margin: 0 6px 6px 0; }
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); font-weight: 600; }
+    code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.88em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    pre { background: var(--code-bg); color: var(--code-fg); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; margin: 12px 0 20px; }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Silent Software B2B (SilentStudioCo)</a>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a class="active" href="index.html">Overview</a>
+      <a href="docs/eu-einvoice-peppol-xrechnung-ksef-fatturapa-datev.html">E-Invoice &amp; DATEV</a>
+      <a href="docs/sepa-iso20022-pain001-pain008-camt053-mt940-reconciliation.html">SEPA &amp; CAMT.053/MT940</a>
+      <a href="docs/eu-vies-vat-gleif-lei-impressum-kyb-compliance.html">VIES, GLEIF &amp; KYB</a>
+      <a href="https://github.com/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n">GitHub Blueprints</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <h1>Deterministic EU E-Invoicing, SEPA ISO 20022 &amp; Counterparty KYB Suite</h1>
+  <p class="lead">Stateless Node.js microservices on the Apify Store built with exact <code>BigInt</code> monetary arithmetic, XXE-hardened XML parsing, and strict <code>maxChargeUsd</code> cost caps. Ready for synchronous REST APIs, Claude/Cursor/Windsurf MCP servers, and n8n finance workflows.</p>
+  <div class="hero-actions">
+    <a class="btn" href="https://apify.com/demonstrable_jingle">Explore All 5 Actors on Apify Store -&gt;</a>
+    <a class="btn btn-outline" href="https://github.com/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n">Download MCP &amp; n8n Blueprints</a>
+    <a class="btn btn-outline" href="llms.txt">AI Agent Index (llms.txt)</a>
+  </div>
+
+  <h2>1. Deep-Dive Technical Standards Guides</h2>
+  <div class="grid">
+    <div class="card">
+      <div>
+        <h3>EN 16931 E-Invoicing &amp; DATEV EXTF</h3>
+        <p>Peppol BIS 3.0, German XRechnung 3.0.2, ZUGFeRD 2.2 / Factur-X PDF/A-3, Polish KSeF FA(2)/FA(3), Italian FatturaPA, and DATEV Buchungsstapel SKR03/SKR04 mapping.</p>
+      </div>
+      <a class="btn btn-outline" href="docs/eu-einvoice-peppol-xrechnung-ksef-fatturapa-datev.html">Read E-Invoice &amp; DATEV Guide -&gt;</a>
+    </div>
+    <div class="card">
+      <div>
+        <h3>SEPA Treasury &amp; Bank Reconciliation</h3>
+        <p>ISO 20022 CAMT.053 (001.02/08/10) and SWIFT MT940 exact BigInt balance checks, DATEV Bank exports, plus SEPA pain.001 Credit Transfer and pain.008 Direct Debit XML generation.</p>
+      </div>
+      <a class="btn btn-outline" href="docs/sepa-iso20022-pain001-pain008-camt053-mt940-reconciliation.html">Read SEPA &amp; CAMT.053 Guide -&gt;</a>
+    </div>
+    <div class="card">
+      <div>
+        <h3>EU VIES VAT, GLEIF LEI &amp; Impressum KYB</h3>
+        <p>Two-step counterparty onboarding: polite robots.txt-compliant DACH/EU Impressum legal entity extraction followed by live EU VIES + Global GLEIF LEI verification with A4 PDF certificates.</p>
+      </div>
+      <a class="btn btn-outline" href="docs/eu-vies-vat-gleif-lei-impressum-kyb-compliance.html">Read VIES &amp; GLEIF KYB Guide -&gt;</a>
+    </div>
+  </div>
+
+  <h2>2. Live Apify Store Actors &amp; Transparent Pay-Per-Event Pricing</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Actor</th>
+          <th>Standards &amp; Exports</th>
+          <th>Pay-Per-Event Rates (USD)</th>
+          <th>Store Listing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>EU E-Invoice, Peppol, XRechnung, KSeF &amp; DATEV Converter</strong></td>
+          <td>Peppol BIS 3.0, XRechnung, UBL/CII, ZUGFeRD PDF/A-3, KSeF, FatturaPA -&gt; JSON, DATEV EXTF CSV, XLSX, A4 PDF</td>
+          <td><code>start $0.001</code>, <code>invoice $0.008</code>, <code>pdf $0.004</code></td>
+          <td><a href="https://apify.com/demonstrable_jingle/eu-einvoice-peppol-validator">Open on Apify Store</a></td>
+        </tr>
+        <tr>
+          <td><strong>ISO 20022 CAMT.053 &amp; MT940 Bank Statement to XLSX &amp; DATEV</strong></td>
+          <td>CAMT.053.001.02/08/10 &amp; SWIFT MT940 -&gt; BigInt balance check, DATEV Bank CSV, CSV, multi-sheet XLSX</td>
+          <td><code>start $0.001</code>, <code>statement $0.010</code>, <code>xlsx $0.005</code></td>
+          <td><a href="https://apify.com/demonstrable_jingle/iso20022-camt053-mt940-parser">Open on Apify Store</a></td>
+        </tr>
+        <tr>
+          <td><strong>SEPA ISO 20022 pain.001 &amp; pain.008 XML Validator &amp; Builder</strong></td>
+          <td>SEPA Credit Transfer (pain.001.001.03/09) &amp; Direct Debit (pain.008.001.02/08) -&gt; XML, IBAN MOD-97 &amp; CtrlSum check, XLSX</td>
+          <td><code>start $0.001</code>, <code>batch $0.010</code>, <code>xlsx $0.005</code></td>
+          <td><a href="https://apify.com/demonstrable_jingle/sepa-pain001-pain008-validator-builder">Open on Apify Store</a></td>
+        </tr>
+        <tr>
+          <td><strong>EU VIES VAT &amp; GLEIF LEI Bulk KYB Compliance Verifier</strong></td>
+          <td>EU Commission VIES REST API (27 MS + XI) &amp; Global GLEIF LEI Index -&gt; Consultation ID, SHA-256 hash, XLSX, A4 PDF</td>
+          <td><code>start $0.001</code>, <code>entity $0.008</code>, <code>pdf $0.004</code></td>
+          <td><a href="https://apify.com/demonstrable_jingle/eu-vies-gleif-kyb-verifier">Open on Apify Store</a></td>
+        </tr>
+        <tr>
+          <td><strong>DACH &amp; EU Website Impressum &amp; Legal Entity Extractor</strong></td>
+          <td>Polite robots.txt-compliant /impressum &amp; /legal corporate disclosure -&gt; EU VAT checksum, HRB/HRA/FN/CHE/KRS, XLSX</td>
+          <td><code>start $0.001</code>, <code>domain $0.006</code></td>
+          <td><a href="https://apify.com/demonstrable_jingle/eu-impressum-legal-extractor">Open on Apify Store</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Quickstart: Model Context Protocol (MCP) &amp; n8n</h2>
+  <p>Add all five deterministic finance and KYB tools to Claude Desktop, Cursor, or Windsurf using <a href="mcp/claude_desktop_config.json">mcp/claude_desktop_config.json</a> or <a href="mcp/cursor_windsurf_mcp.json">mcp/cursor_windsurf_mcp.json</a>:</p>
+  <pre><code>{
+  "mcpServers": {
+    "silent-software-eu-b2b-suite": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "demonstrable_jingle/eu-einvoice-peppol-validator,demonstrable_jingle/iso20022-camt053-mt940-parser,demonstrable_jingle/sepa-pain001-pain008-validator-builder,demonstrable_jingle/eu-vies-gleif-kyb-verifier,demonstrable_jingle/eu-impressum-legal-extractor"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+  <p>Ready-to-import n8n workflow JSON templates:</p>
+  <ul>
+    <li><a href="n8n/einvoice-to-sepa-pain001-and-datev.workflow.json">einvoice-to-sepa-pain001-and-datev.workflow.json</a> - Validate incoming e-invoices, export DATEV SKR03 CSV, and generate SEPA pain.001 batches.</li>
+    <li><a href="n8n/vendor-impressum-to-vies-gleif-kyb.workflow.json">vendor-impressum-to-vies-gleif-kyb.workflow.json</a> - Extract vendor Impressum legal disclosures and verify live EU VIES VAT + GLEIF LEI status.</li>
+    <li><a href="n8n/camt053-mt940-to-datev-reconciliation.workflow.json">camt053-mt940-to-datev-reconciliation.workflow.json</a> - Reconcile daily CAMT.053 / MT940 bank statements with exact BigInt checks and DATEV Bank exports.</li>
+  </ul>
+
+  <footer>
+    <p>Maintained by <strong>Silent Software B2B</strong> (<code>SilentStudioCo</code>) | Support &amp; schema inquiries: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a> | <a href="sitemap.xml">Sitemap</a> | <a href="llms.txt">llms.txt</a></p>
+  </footer>
+</main>
+</body>
+</html>
