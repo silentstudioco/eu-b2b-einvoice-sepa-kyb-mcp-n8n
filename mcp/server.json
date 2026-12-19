@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.silentstudioco/eu-b2b-einvoice-sepa-kyb-suite",
+  "title": "Silent Software B2B - EU E-Invoice, SEPA ISO 20022 & VIES/GLEIF KYB Suite",
+  "description": "Deterministic EU e-invoicing (Peppol, XRechnung, ZUGFeRD, KSeF, FatturaPA, DATEV), SEPA ISO 20022 (CAMT.053, MT940, pain.001, pain.008), and VIES/GLEIF KYB verification MCP tools via Apify.",
+  "version": "1.1.0",
+  "websiteUrl": "https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/",
+  "repository": {
+    "url": "https://github.com/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@apify/actors-mcp-server",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--actors",
+          "value": "demonstrable_jingle/eu-einvoice-peppol-validator,demonstrable_jingle/iso20022-camt053-mt940-parser,demonstrable_jingle/sepa-pain001-pain008-validator-builder,demonstrable_jingle/eu-vies-gleif-kyb-verifier,demonstrable_jingle/eu-impressum-legal-extractor"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Personal Apify API token (free developer tier includes $5.00 monthly platform usage credit).",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
