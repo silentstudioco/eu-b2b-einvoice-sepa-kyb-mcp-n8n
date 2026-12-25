@@ -37,9 +37,12 @@ All five Actors run in isolated, stateless Node.js containers using **exact `Big
 
 ---
 
-## 1. AI Agent / MCP Setup (Claude Desktop, Cursor, Windsurf)
+## 1. AI Agent / MCP Setup (Official MCP Registry, VS Code, Claude Desktop, Cursor, Windsurf)
 
-Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) (Claude Desktop) or [`mcp/cursor_windsurf_mcp.json`](./mcp/cursor_windsurf_mcp.json) (Cursor / Windsurf) into your MCP client configuration, or reference [`mcp/server.json`](./mcp/server.json) for Open MCP Registry tooling:
+- **Official MCP Registry ID:** `io.github.silentstudioco/eu-b2b-einvoice-sepa-kyb-suite` ([`mcp/server.json`](./mcp/server.json))
+- **Zero-Install Streamable HTTP Endpoint:** `https://mcp.apify.com/?tools=demonstrable_jingle/eu-einvoice-peppol-validator,demonstrable_jingle/iso20022-camt053-mt940-parser,demonstrable_jingle/sepa-pain001-pain008-validator-builder,demonstrable_jingle/eu-vies-gleif-kyb-verifier,demonstrable_jingle/eu-impressum-legal-extractor` (pass header `Authorization: Bearer <APIFY_TOKEN>`)
+
+Or copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) (Claude Desktop) / [`mcp/cursor_windsurf_mcp.json`](./mcp/cursor_windsurf_mcp.json) (Cursor / Windsurf) for local `stdio` transport:
 
 ```json
 {
