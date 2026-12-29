@@ -1,67 +1,226 @@
 {
-  "name": "EU E-Invoice Validation -> DATEV Export -> SEPA pain.001 Bank Payout",
+  "name": "Validate EU E-Invoices (Peppol, XRechnung, KSeF, FatturaPA) to DATEV CSV and SEPA pain.001 XML",
   "nodes": [
     {
+      "parameters": {
+        "content": "## Validate EU E-Invoices to DATEV CSV & SEPA pain.001 XML\n\nValidates incoming European structured e-invoices (**Peppol BIS 3.0**, **German XRechnung**, **ZUGFeRD/Factur-X PDF/A-3**, **Polish KSeF**, and **Italian FatturaPA**) against **EN 16931** totals in exact integer cents (`BigInt`), generates a **DATEV EXTF v700 Buchungsstapel CSV** (`SKR03` / `SKR04`), and builds a bank-ready **SEPA ISO 20022 pain.001.001.09** Credit Transfer XML batch only for valid payable invoices.\n\n- **Documentation & Schemas:** https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/",
+        "height": 280,
+        "width": 480,
+        "color": 4
+      },
+      "id": "note-overview",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 40]
+    },
+    {
+      "parameters": {
+        "content": "## Quick Setup (2 Minutes)\n\n1. Create an **HTTP Header Auth** credential in n8n:\n   - **Name:** `Authorization`\n   - **Value:** `Bearer <YOUR_APIFY_API_TOKEN>`\n2. Assign that credential to both HTTP Request nodes (`Validate EN 16931 & Export DATEV` and `Build SEPA pain.001 Credit Transfer XML`).\n3. Update `debtorName`, `debtorIban`, `debtorBic`, and `datevChartOfAccounts` in **Configure Treasury & Sample Invoice**.\n4. Click **Test Workflow** (uses built-in sample Peppol XML) or POST `{ \"invoiceXml\": \"<Invoice ...>\" }` to **Receive E-Invoice Webhook**.",
+        "height": 280,
+        "width": 520,
+        "color": 5
+      },
+      "id": "note-setup",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [660, 40]
+    },
+    {
+      "parameters": {
+        "content": "## Validation Gate & Treasury Safety\n\nInvoices that fail EN 16931 math or IBAN/VAT checks are routed to **Format Validation Rejection** so invalid payables never enter a SEPA `pain.001` bank batch.",
+        "height": 170,
+        "width": 440,
+        "color": 6
+      },
+      "id": "note-routing",
+      "name": "Validation Routing Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [980, 620]
+    },
+    {
       "parameters": {},
-      "id": "trigger-1",
-      "name": "Incoming E-Invoice Trigger",
+      "id": "trigger-manual",
+      "name": "Test Workflow Manually",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [200, 300]
+      "position": [180, 380]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "eu-einvoice-intake",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "trigger-webhook",
+      "name": "Receive E-Invoice Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [180, 560],
+      "webhookId": "eu-einvoice-sepa-datev-intake"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-debtor-name",
+              "name": "debtorName",
+              "value": "={{ $json.body?.debtorName || $json.debtorName || 'Example Buyer GmbH' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-debtor-iban",
+              "name": "debtorIban",
+              "value": "={{ $json.body?.debtorIban || $json.debtorIban || 'DE89370400440532013000' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-debtor-bic",
+              "name": "debtorBic",
+              "value": "={{ $json.body?.debtorBic || $json.debtorBic || 'COBADEFFXXX' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-datev-chart",
+              "name": "datevChartOfAccounts",
+              "value": "={{ $json.body?.datevChartOfAccounts || $json.datevChartOfAccounts || 'SKR03' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-invoice-xml",
+              "name": "invoiceXml",
+              "value": "={{ $json.body?.invoiceXml || $json.invoiceXml || '<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID><cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID><cbc:ID>INV-2026-1001</cbc:ID><cbc:IssueDate>2026-12-15</cbc:IssueDate><cbc:DueDate>2027-01-14</cbc:DueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cbc:BuyerReference>991-00001-42</cbc:BuyerReference><cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Nordic Cloud Services OÜ</cbc:Name></cac:PartyName><cac:PostalAddress><cac:Country><cbc:IdentificationCode>EE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>EE100224145</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Nordic Cloud Services OU</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Example Buyer GmbH</cbc:Name></cac:PartyName><cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>DE123456789</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Example Buyer GmbH</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:PaymentMeans><cbc:PaymentMeansCode>58</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>EE382200221020145685</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">190.00</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID=\"EUR\">1000.00</cbc:TaxableAmount><cbc:TaxAmount currencyID=\"EUR\">190.00</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">1000.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">1000.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">1190.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">1190.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">1000.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Enterprise API Gateway Annual License</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">1000.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "prepare-config",
+      "name": "Configure Treasury & Sample Invoice",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [440, 460]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/demonstrable_jingle~eu-einvoice-peppol-validator/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_API_TOKEN"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"xmlContent\": $json.invoiceXml, \"exportDatev\": true, \"datevChartOfAccounts\": \"SKR03\", \"generateXlsx\": true, \"maxChargeUsd\": 0.25}"
+        "jsonBody": "={{ JSON.stringify({ invoices: [{ id: 'n8n-intake-1', content: $json.invoiceXml }], exportDatev: true, datevChartOfAccounts: $json.datevChartOfAccounts, generateXlsx: true, maxChargeUsd: 0.25 }) }}",
+        "options": {}
       },
       "id": "apify-einvoice-validate",
       "name": "Validate EN 16931 & Export DATEV",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [460, 300]
+      "position": [720, 460]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-invoice-valid",
+              "leftValue": "={{ Boolean($json.valid) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-valid-payable",
+      "name": "Check Invoice Valid & Payable",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [980, 460]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/demonstrable_jingle~sepa-pain001-pain008-validator-builder/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_API_TOKEN"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"invoices\": [$json], \"debtorName\": \"Your Company GmbH\", \"debtorIban\": \"DE89370400440532013000\", \"debtorBic\": \"COBADEFFXXX\", \"generateXlsx\": true, \"maxChargeUsd\": 0.25}"
+        "jsonBody": "={{ JSON.stringify({ invoices: [$json], debtorName: $('Configure Treasury & Sample Invoice').item.json.debtorName, debtorIban: $('Configure Treasury & Sample Invoice').item.json.debtorIban, debtorBic: $('Configure Treasury & Sample Invoice').item.json.debtorBic, generateXlsx: true, maxChargeUsd: 0.25 }) }}",
+        "options": {}
       },
       "id": "apify-sepa-pain001-build",
       "name": "Build SEPA pain.001 Credit Transfer XML",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [760, 300]
+      "position": [1260, 360]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rej-status",
+              "name": "status",
+              "value": "REJECTED_EN16931_VALIDATION",
+              "type": "string"
+            },
+            {
+              "id": "rej-invoice-number",
+              "name": "invoiceNumber",
+              "value": "={{ $json.invoiceNumber || 'UNKNOWN' }}",
+              "type": "string"
+            },
+            {
+              "id": "rej-errors",
+              "name": "validationErrors",
+              "value": "={{ JSON.stringify($json.errors || []) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "format-validation-rejection",
+      "name": "Format Validation Rejection",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1260, 540]
     }
   ],
   "connections": {
-    "Incoming E-Invoice Trigger": {
+    "Test Workflow Manually": {
+      "main": [[{ "node": "Configure Treasury & Sample Invoice", "type": "main", "index": 0 }]]
+    },
+    "Receive E-Invoice Webhook": {
+      "main": [[{ "node": "Configure Treasury & Sample Invoice", "type": "main", "index": 0 }]]
+    },
+    "Configure Treasury & Sample Invoice": {
       "main": [[{ "node": "Validate EN 16931 & Export DATEV", "type": "main", "index": 0 }]]
     },
     "Validate EN 16931 & Export DATEV": {
-      "main": [[{ "node": "Build SEPA pain.001 Credit Transfer XML", "type": "main", "index": 0 }]]
+      "main": [[{ "node": "Check Invoice Valid & Payable", "type": "main", "index": 0 }]]
+    },
+    "Check Invoice Valid & Payable": {
+      "main": [
+        [{ "node": "Build SEPA pain.001 Credit Transfer XML", "type": "main", "index": 0 }],
+        [{ "node": "Format Validation Rejection", "type": "main", "index": 0 }]
+      ]
     }
   }
 }
