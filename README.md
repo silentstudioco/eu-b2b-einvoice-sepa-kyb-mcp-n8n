@@ -1,5 +1,7 @@
 # European B2B E-Invoicing, SEPA ISO 20022, DATEV & KYB Suite (MCP, n8n & REST API)
 
+[![M8ven Verified](https://m8ven.ai/badge/mcp/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n?variant=verified)](https://m8ven.ai/mcp/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n?s=readme)
+
 Production-ready **Model Context Protocol (MCP)** server configurations, **n8n** workflow blueprints, and synchronous REST API examples (**cURL**, **Python**, **TypeScript**) for deterministic European B2B finance, accounting, and counterparty KYB compliance on the **Apify Store** (`Silent Software B2B`).
 
 All five Actors run in isolated, stateless Node.js containers using **exact `BigInt` monetary arithmetic** (zero IEEE-754 floating-point rounding drift), **XXE-hardened XML parsing**, and strict `maxChargeUsd` spending ceilings.
@@ -7,6 +9,8 @@ All five Actors run in isolated, stateless Node.js containers using **exact `Big
 - **Apify Store Profile:** [https://apify.com/demonstrable_jingle](https://apify.com/demonstrable_jingle)
 - **Integration Blueprints Repository:** [https://github.com/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n](https://github.com/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n)
 - **Technical Standards & API Docs:** [https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/)
+- **Official MCP Registry:** `io.github.silentstudioco/eu-b2b-einvoice-sepa-kyb-suite` ([registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.silentstudioco%2Feu-b2b-einvoice-sepa-kyb-suite/versions/latest))
+- **M8ven Trust Index:** [https://getm8ven.com/mcp/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n](https://getm8ven.com/mcp/silentstudioco/eu-b2b-einvoice-sepa-kyb-mcp-n8n)
 - **AI Agent Discovery Index (`llms.txt`):** [https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/llms.txt](https://silentstudioco.github.io/eu-b2b-einvoice-sepa-kyb-mcp-n8n/llms.txt)
 - **Studio Support Contact:** `silentstudiopress@gmail.com` (`Silent Software B2B`)
 
