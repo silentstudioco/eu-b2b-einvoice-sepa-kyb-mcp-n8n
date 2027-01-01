@@ -2,35 +2,42 @@
   "name": "SEPA ISO 20022 CAMT.053 & SWIFT MT940 -> BigInt Balance Check -> DATEV Bank Reconciliation",
   "nodes": [
     {
+      "parameters": {
+        "content": "## ISO 20022 CAMT.053 & SWIFT MT940 Bank Reconciliation to DATEV EXTF\n\nParses daily SEPA **CAMT.053** (`001.02`/`001.08`/`001.10`) or **SWIFT MT940** statements, reconciles `OPBD` to `CLBD` booked balances in exact `BigInt` minor units, and exports a **DATEV EXTF v700 Bank Buchungsstapel CSV** (`SKR03` / `SKR04`).\n\n- **Setup:** Attach an **HTTP Header Auth** credential (`Authorization: Bearer YOUR_APIFY_API_TOKEN`) to the HTTP Request node.",
+        "height": 220,
+        "width": 540,
+        "color": 4
+      },
+      "id": "note-bank-overview",
+      "name": "Bank Reconciliation Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 40]
+    },
+    {
       "parameters": {},
       "id": "trigger-statement",
       "name": "Daily Bank Statement Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [200, 300]
+      "position": [200, 320]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/demonstrable_jingle~iso20022-camt053-mt940-parser/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_API_TOKEN"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"statements\": [{\"id\": $json.statementId || \"daily-bank-01\", \"fileName\": $json.fileName || \"camt053.xml\", \"format\": \"AUTO\", \"content\": $json.statementXmlOrMt940}], \"datasetGranularity\": \"transactions\", \"exportDatev\": true, \"datevChartOfAccounts\": \"SKR03\", \"generateXlsx\": true, \"maxChargeUsd\": 0.25}"
+        "jsonBody": "={{ JSON.stringify({ statements: [{ id: $json.statementId || 'daily-bank-01', fileName: $json.fileName || 'camt053.xml', format: 'AUTO', content: $json.statementXmlOrMt940 }], datasetGranularity: 'transactions', exportDatev: true, datevChartOfAccounts: 'SKR03', generateXlsx: true, maxChargeUsd: 0.25 }) }}",
+        "options": {}
       },
       "id": "apify-statement-reconcile",
       "name": "Parse CAMT.053 or MT940 & Export DATEV SKR03",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [480, 300]
+      "position": [480, 320]
     },
     {
       "parameters": {
@@ -43,7 +50,7 @@
           "conditions": [
             {
               "id": "check-bigint-reconciled",
-              "leftValue": "={{ $json.reconciled }}",
+              "leftValue": "={{ Boolean($json.reconciled) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -60,7 +67,7 @@
       "name": "Verify Exact BigInt Balance Reconciled",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [780, 300]
+      "position": [780, 320]
     }
   ],
   "connections": {
