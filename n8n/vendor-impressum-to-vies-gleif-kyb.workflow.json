@@ -2,58 +2,59 @@
   "name": "EU Supplier Onboarding: Website Impressum -> Live VIES VAT & GLEIF LEI KYB",
   "nodes": [
     {
+      "parameters": {
+        "content": "## EU Supplier Onboarding: Impressum Extraction to VIES VAT & GLEIF LEI KYB\n\nExtracts statutory corporate disclosures (`/impressum`, `/legal`, `USt-IdNr`, `HRB`/`HRA`/`FN`/`CHE`/`KRS`) from a supplier website and verifies EU VAT and GLEIF LEI status live with a timestamped A4 PDF audit certificate.\n\n- **Setup:** Attach an **HTTP Header Auth** credential (`Authorization: Bearer YOUR_APIFY_API_TOKEN`) to both HTTP Request nodes.",
+        "height": 220,
+        "width": 520,
+        "color": 4
+      },
+      "id": "note-kyb-overview",
+      "name": "KYB Onboarding Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 40]
+    },
+    {
       "parameters": {},
       "id": "trigger-kyb",
       "name": "New Vendor Domain Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [200, 300]
+      "position": [200, 320]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/demonstrable_jingle~eu-impressum-legal-extractor/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_API_TOKEN"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"urls\": [$json.vendorWebsite], \"maxChargeUsd\": 0.15}"
+        "jsonBody": "={{ JSON.stringify({ urls: [$json.vendorWebsite || 'https://example.de'], maxChargeUsd: 0.15 }) }}",
+        "options": {}
       },
       "id": "apify-impressum",
       "name": "Extract Impressum Legal Entity",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [460, 300]
+      "position": [460, 320]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/demonstrable_jingle~eu-vies-gleif-kyb-verifier/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_API_TOKEN"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"impressumRecords\": [$json], \"renderPdf\": true, \"generateXlsx\": true, \"maxChargeUsd\": 0.25}"
+        "jsonBody": "={{ JSON.stringify({ impressumRecords: [$json], renderPdf: true, generateXlsx: true, maxChargeUsd: 0.25 }) }}",
+        "options": {}
       },
       "id": "apify-kyb-verify",
       "name": "Verify EU VIES VAT & GLEIF LEI + Audit PDF",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [760, 300]
+      "position": [760, 320]
     }
   ],
   "connections": {
